@@ -26,7 +26,7 @@ Full-stack web application designed for independent sellers and freelancers oper
 ## Architecture & Documentation
 
 - **UI/UX Prototype:** [View Interactive Prototype on Figma](https://www.figma.com/design/G9x2AHlm9ut8kRph0obHg5/BankDash---Dashboard-UI-Kit---Admin-Template-Dashboard---Admin-Dashboard--Community-?node-id=2416-5&p=f&t=M2crllmepTGoNANC-0)
-- **Software Engineering Documentation:** [View Project Presentation (PDF)](docs/engenharia%20de%20software.pdf)
+- **Software Engineering Documentation:** [View Project Presentation (PDF)](docs/Engenharia%20Software.pdf)
 
 ### Target Database Model (ER Diagram)
 *Note: The current MVP database schema (`database/comprovavenda.sql`) implements the core `utilizadores` and `produtos` tables, while `Cliente` and `Venda` are modeled below for full relational persistence.*
@@ -43,7 +43,7 @@ comprova-venda/
 ├── database/
 │   └── comprovavenda.sql           # Database schema (produtos & utilizadores tables)
 ├── docs/
-│   ├── engenharia de software.pdf  # Software engineering specification & presentation
+│   ├── Engenharia Software.pdf     # Software engineering specification & presentation
 │   ├── er-diagram.png              # Target entity-relationship diagram
 │   └── system-flowchart.png        # End-to-end user & sales workflow
 ├── Imagens/                        # Brand logo and static assets
