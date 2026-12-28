@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <title>Acesso - ComprovaVenda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="login-box">
+        <img src="Imagens/ComprovaVenda-removebg-preview.png" alt="Logotipo ComprovaVenda" class="img-logo">
+        <p class="login-slogan" id="slogan-texto">Gestão de vendas.</p>
+        
+       
+        <div id="seccao-login">
+            <div class="form-group">
+                <label>Email ou Utilizador</label>
+                <input type="text" id="login-email">
+            </div>
+            <div class="form-group">
+                <label>Palavra-passe</label>
+                <input type="password" id="login-password">
+            </div>
+            <button type="button" class="btn-primary" onclick="fazerLogin(event)" style="width: 100%; margin-top: 5px;">Login</button>            
+            <div class="register-link">
+                Não tem conta? <a href="#" onclick="mudarParaRegisto(event)">Registe-se</a>
+            </div>
+        </div>
+
+
+        
+
+        <!-- SECÇÃO DE REGISTO -->
+        <div id="seccao-registo" class="hidden">
+            <div class="toggle-container">
+                <button type="button" class="toggle-btn active" id="btn-particular" onclick="alternarTipoConta('particular')">Particular</button>
+                <button type="button" class="toggle-btn" id="btn-empresa" onclick="alternarTipoConta('empresa')">Empresa</button>
+            </div>
+
+            <form id="form-registar-conta">
+                
+                <!-- Registo Particular (Utilizador) -->
+                <div id="form-particular">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Nome</label><input type="text" id="reg-nome-user" required></div>
+                        <div class="form-group"><label>Apelido</label><input type="text" id="reg-apelido-user" required></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>NIF</label><input type="text" id="reg-nif-user" maxlength="9" required></div>
+                        <div class="form-group"><label>NISS</label><input type="text" id="reg-niss-user" maxlength="11" required></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Email</label><input type="email" id="reg-email-user" required></div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <div class="input-telefone">
+                                <select id="reg-ind-user" class="indicativo-select">
+                                    <option value="+351">+351</option>
+                                    <option value="+55">+55</option>
+                                    <option value="+34">+34</option>
+                                    <option value="+44">+44</option>
+                                </select>
+                                <input type="text" id="reg-tel-user" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Morada Completa</label><input type="text" id="reg-morada-user" required></div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Código Postal</label><input type="text" id="reg-cp-user" required></div>
+                        <div class="form-group"><label>Localidade</label><input type="text" id="reg-loc-user" required></div>
+                    </div>
+                    <div class="form-group"><label>IBAN</label><input type="text" id="reg-iban-user" required></div>
+                    <div class="form-group"><label>Palavra-passe</label><input type="password" id="reg-pass-user" required></div>
+                </div>
+
+                <!-- Registo Empresa -->
+                <div id="form-empresa" class="hidden">
+                    <div class="form-group"><label>Nome da Empresa</label><input type="text" id="reg-nome-emp"></div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>NIPC</label><input type="text" id="reg-nipc-emp" maxlength="9"></div>
+                        <div class="form-group"><label>NISS Empresa</label><input type="text" id="reg-niss-emp" maxlength="11"></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>CAE</label><input type="text" id="reg-cae-emp" maxlength="5"></div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <div class="input-telefone">
+                                <select id="reg-ind-emp" class="indicativo-select">
+                                    <option value="+351">+351</option>
+                                    <option value="+55">+55</option>
+                                    <option value="+34">+34</option>
+                                    <option value="+44">+44</option>
+                                </select>
+                                <input type="text" id="reg-tel-emp">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Email Profissional</label><input type="email" id="reg-email-emp"></div>
+                    <div class="form-group"><label>Morada Sede</label><input type="text" id="reg-morada-emp"></div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Código Postal</label><input type="text" id="reg-cp-emp"></div>
+                        <div class="form-group"><label>Localidade</label><input type="text" id="reg-loc-emp"></div>
+                    </div>
+                    <div class="form-group"><label>Palavra-passe</label><input type="password" id="reg-pass-emp"></div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Criar Conta</button>
+                
+                <div class="register-link">
+                    Já tem conta? <a href="#" onclick="mudarParaLogin(event)">Faça Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

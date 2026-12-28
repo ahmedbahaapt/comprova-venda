@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - ComprovaVenda</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <img src="Imagens/ComprovaVenda-removebg-preview.png" alt="ComprovaVenda" class="img-logo">
+            <nav class="menu">
+                <a href="index.html" class="menu-item active">
+                    <svg class="menu-icon" viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg> Visão Geral
+                </a>
+                <a href="produtos.html" class="menu-item">
+                    <svg class="menu-icon" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg> O Meu Stock
+                </a>
+                <a href="vendas.html" class="menu-item">
+                    <svg class="menu-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg> Histórico de Vendas
+                </a>
+                
+                <div style="flex-grow: 1;"></div>
+                
+                <a href="#" class="menu-item" onclick="fazerLogout()" style="margin-bottom: 20px;">
+                    <svg class="menu-icon" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg> Terminar Sessão
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Visão Geral do Negócio</h2>
+                <div class="user-profile"><span>Administrador</span><div class="avatar">AD</div></div>
+            </header>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h3>Receita Bruta</h3>
+                    <p class="valor verde" id="kpi-receita">0,00 €</p>
+                    <span class="badge success">Atualizado Agora</span>
+                </div>
+                <div class="kpi-card">
+                    <h3>Volume de Negócios</h3>
+                    <p class="valor azul" id="kpi-volume">0</p>
+                    <span class="badge info">Artigos Vendidos</span>
+                </div>
+                <div class="kpi-card">
+                    <h3>Despesas Logísticas</h3>
+                    <p class="valor laranja" id="kpi-despesas">0,00 €</p>
+                    <span class="badge warning">Portes e Taxas</span>
+                </div>
+            </div>
+
+
+
+            <div class="card-container" style="margin-top: -10px;">
+                <h3 class="section-title">Evolução de Faturação</h3>
+                <div style="height: 300px; width: 100%;">
+                    <canvas id="graficoFaturacao"></canvas>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8"><title>Recibo ComprovaVenda</title><link rel="stylesheet" href="style.css">
+    <style>
+        .recibo-container { max-width: 700px; margin: 40px auto; background: white; padding: 50px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .r-header { display: flex; justify-content: space-between; border-bottom: 2px dashed #cbd5e1; padding-bottom: 20px; margin-bottom: 30px; }
+        .r-title { font-size: 2em; font-weight: 700; color: #1e293b; }
+        .r-table { width: 100%; text-align: left; border-collapse: collapse; margin-bottom: 30px; }
+        .r-table th { background: #f8fafc; padding: 12px; font-size: 0.85em; color: #64748b; text-transform: uppercase; }
+        .r-table td { padding: 15px 12px; border-bottom: 1px solid #e2e8f0; font-weight: 600; color: #1e293b; }
+        .r-total-box { background: #f8fafc; padding: 20px; text-align: right; border-radius: 8px; font-size: 1.2em; font-weight: 700; color: #10b981; }
+        @media print { body { background: white; } .no-print { display: none; } .recibo-container { box-shadow: none; border: none; } }
+    </style>
+
+
+
+
+</head>
+<body style="background: #f1f5f9;">
+    <div class="recibo-container" id="recibo-conteudo">
+        <div class="no-print" style="margin-bottom: 20px;">
+            <button class="btn-primary" onclick="window.history.back()">← Voltar</button>
+            <button class="btn-success" style="float: right;" onclick="window.print()">Imprimir / Guardar PDF</button>
+        </div>
+
+        <div class="r-header">
+            <div>
+                <img src="Imagens/ComprovaVenda-removebg-preview.png" style="width: 150px;">
+                <p style="color: #64748b; margin-top: 10px; font-size: 0.9em;">ComprovaVenda, Lda.<br>NIF: 500000000</p>
+            </div>
+            <div style="text-align: right;">
+                <div class="r-title">RECIBO</div>
+                <p style="color: #64748b; font-weight: 600; margin-top: 5px;">Nº <span id="recibo-id"></span></p>
+                <p style="color: #64748b; font-size: 0.9em;">Data: <span id="recibo-data"></span></p>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <h4 style="color: #64748b; text-transform: uppercase; font-size: 0.8em; margin-bottom: 5px;">Dados do Cliente</h4>
+            <p style="font-weight: 600; font-size: 1.1em;" id="recibo-cliente"></p>
+            <p style="color: #64748b; font-size: 0.9em;">NIF: <span id="recibo-nif"></span> | Morada: <span id="recibo-morada"></span></p>
+        </div>
+
+        <table class="r-table">
+            <thead><tr><th>Descrição do Artigo</th><th style="text-align:right;">Valor</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td id="recibo-produto-nome"></td>
+                    <td style="text-align:right;" id="recibo-produto-preco"></td>
+                </tr>
+                <tr>
+
+
+                    <td style="color: #64748b; font-size: 0.9em;">Despesas de Envio / Taxas Logísticas</td>
+                    <td style="text-align:right; color: #64748b;" id="recibo-taxas"></td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+        
+        <div class="r-total-box">Total Pago: <span id="recibo-total"></span></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
